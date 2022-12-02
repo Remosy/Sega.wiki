@@ -152,35 +152,6 @@ x 为输入的数据，例如有4 张 RGB的图片，每张图片都是32x32
 
 ![在这里插入图片描述](https://img-blog.csdnimg.cn/630a401bf8314485aacf1144adcd24ab.png#pic_center)
 
-## Segmenter
-### 运行 Train
-Steps：
-1. 按照readme 把路径和数据下载好
-2. 把Script里带segm的import 引用找到，并删掉前缀
-比如：`from segm.utils.distributed import sync_model` 改成 `from utils.distributed import sync_model`
-3. 找到train.py
-```python
-@click.option("--log-dir", type=str, help="logging directory",default="seg_tiny_mask")
-@click.option("--dataset", type=str,default="ade20k")
-@click.option("--backbone", default="vit_tiny_patch16_384", type=str)
-@click.option("--decoder", default="mask_transformer", type=str)
-```
-
-4. 如果用的Windows电脑，会报错：
-Windows RuntimeError: Distributed package doesn‘t have NCCL built in
-因此要改代码，把backend赋值为gloo
-```python
-dist.init_process_group(backend='gloo') 
-#这里是报错的地方，但是源代码的错误根本在main function
-```
-找到train.py:
-	main function 里的第一行(line 71)更改为`distributed.init_process(backend='gloo')`
-
-5. 如果是单片GPU，建议将batch_size 换成 1.
-6. 然后可以train了。
-
-### Train 里的结构
- ![在这里插入图片描述](https://img-blog.csdnimg.cn/4b87bf490b5b40108e4ff9c044c16190.png#pic_center)
 
 	
 	
