@@ -99,5 +99,5 @@ cls_seg_feat = cls_seg_feat @ self.proj_classes
 
 
 ### Train 里的结构
- ![在这里插入图片描述](https://img-blog.csdnimg.cn/4b87bf490b5b40108e4ff9c044c16190.png#pic_center)
+ <img src='https://github.com/Remosy/Sega/blob/main/segmenter_train.png' width=720/>
 
