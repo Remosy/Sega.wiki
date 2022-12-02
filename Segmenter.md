@@ -1,4 +1,16 @@
-## Segmenter
+### 建立环境
+```bash
+conda create -n segmenter python=3.9
+conda activate segmenter 
+pip install pyyaml numpy click timm opencv-python
+pip install einops python-hostlist tqdm requests 
+pip install mmcv==1.3.8 mmsegmentation==0.14.1
+nvidia-smi  #CUDA Version: 11.7 
+# 到路径C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\ 去看有哪些版本，自己目前最高版本为 v11.3
+pip install torch==1.12.1+cu113 torchvision==0.13.1+cu113 torchaudio==0.12.1 --extra-index-url https://download.pytorch.org/whl/cu113
+```
+
+
 ### 运行 Train
 Steps：
 1. 按照readme 把路径和数据下载好
@@ -25,9 +37,6 @@ dist.init_process_group(backend='gloo')
 5. 如果是单片GPU，建议将batch_size 换成 1.
 6. 然后可以train了。
 
-### Train 里的结构
- ![在这里插入图片描述](https://img-blog.csdnimg.cn/4b87bf490b5b40108e4ff9c044c16190.png#pic_center)
-
 ```python
 @click.command(help="")
 @click.option("--log-dir", type=str, help="logging directory",default="../seg_tiny_mask")
@@ -51,3 +60,11 @@ dist.init_process_group(backend='gloo')
 @click.option("--amp/--no-amp", default=False, is_flag=True)
 @click.option("--resume/--no-resume", default=True, is_flag=True)
 ```
+
+> ERROR:root:No token file found. Also make sure that a [prod] section with a 'token = value' assignment exists.
+这个Error与`from utils import distributed`有关。它应该是为了注意：distributed.init_process(backend='gloo') 里 `backend='gloo'` 
+建议重装Conda 环境。
+
+### Train 里的结构
+ ![在这里插入图片描述](https://img-blog.csdnimg.cn/4b87bf490b5b40108e4ff9c044c16190.png#pic_center)
+
