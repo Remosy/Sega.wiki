@@ -1,4 +1,4 @@
-### 建立环境
+# 建立环境
 ```bash
 conda create -n segmenter python=3.9
 conda activate segmenter 
@@ -11,7 +11,7 @@ pip install torch==1.12.1+cu113 torchvision==0.13.1+cu113 torchaudio==0.12.1 --e
 ```
 
 
-### 运行 Train
+# 运行 Train
 Steps：
 1. 按照readme 把路径和数据下载好
 2. 把Script里带segm的import 引用找到，并删掉前缀
@@ -64,6 +64,39 @@ dist.init_process_group(backend='gloo')
 > ERROR:root:No token file found. Also make sure that a [prod] section with a 'token = value' assignment exists.
 这个Error与`from utils import distributed`有关。它应该是为了注意：distributed.init_process(backend='gloo') 里 `backend='gloo'` 
 建议重装Conda 环境。
+
+## Operators
+
+### 1.  
+``` python
+amp_autocast = suppress
+amp_autocast = torch.cuda.amp.autocast
+```
+[torch.autocast](https://pytorch.org/docs/stable/amp.html#torch.autocast)
+
+### 2. 输入的图片做padding
+
+原因： # make the image sizes divisible by patch_size
+
+### 3.  patch img
+```
+self.proj = nn.Conv2d(channels(3), embed_dim(192), kernel_size=patch_size(16), stride=patch_size(16))
+```
+Conv2d(3, 192, kernel_size=(16, 16), stride=(16, 16))
+
+### 4. self.distilled
+额外的帮助训练的方式, 可自选。可以看作是class token 的增强信息
+``` python
+dist_tokens = self.dist_token.expand(B, -1, -1)
+x = torch.cat((cls_tokens, dist_tokens, x), dim=1)
+```
+
+### 5. @ operator
+```python
+patches = patches @ self.proj_patch
+cls_seg_feat = cls_seg_feat @ self.proj_classes
+```
+
 
 ### Train 里的结构
  ![在这里插入图片描述](https://img-blog.csdnimg.cn/4b87bf490b5b40108e4ff9c044c16190.png#pic_center)
