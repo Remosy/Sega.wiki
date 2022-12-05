@@ -10,6 +10,29 @@ pip install -r GeoSeg/requirements.txt
 1. https://uavid.nl/
 2. 选择图片的数据集：https://eostore.itc.utwente.nl:5001/sharing/2Fu3x8Grb， password:uavid2020
 
+数据量还行，不是很大，但图片Size为：2160x4096
+
 # 修改文件夹
-按照Repo里的文件夹框架增加另外的几个folders
+按照Repo里，文件夹框架增加另外几个folders
+对于“uavid”,下载解压后有三个文件夹分别为train, val,和test。根据框架，我们要新建一个folder 叫做“uavid_train_val”，然后copy train和val 文件夹的内容到“uavid_train_val”
+
+
+# 运行数据的preprocess
+找到‘tools\uavid_patch_split.py’，文件的来源和处理图像成Transformer的patch，在这个script里有详细的步骤
+
+`parse_args()`：里用于设置数据来源，output, 以及patch的参数
+
+"train_val"是一个新生成的文件夹，用于放处理后的图片和mask
+
+主要代码：
+``` python
+import multiprocessing.pool as mpp
+import multiprocessing as mp
+inp = [(input_dir, seq, imgs_output_dir, masks_output_dir,  mode, split_size, stride)
+           for seq in seqs]
+inp = [[input_dir1, seq1,...],[input_dir2, seq2,...],[input_dir3, seq3,...],.....]
+mpp.Pool(processes=mp.cpu_count()).map(patch_format, inp)
+```
+这里的`patch_format`虽然只在pool里放了一次，但因为inp是个包含很多属于function`patch_format` 的paramerters的list,，pool会自动将所有收集到的数据集 seq1, seq2, seq3 等按照function`patch_format` 进行数据集分块存好。
+
 
