@@ -35,4 +35,16 @@ mpp.Pool(processes=mp.cpu_count()).map(patch_format, inp)
 ```
 这里的`patch_format`虽然只在pool里放了一次，但因为inp是个包含很多属于function`patch_format` 的paramerters的list,，pool会自动将所有收集到的数据集 seq1, seq2, seq3 等按照function`patch_format` 进行数据集分块存好。
 
+```bash
+python code/tools/uavid_patch_split.py --input-dir "data/uavid/uavid_train_val" --output-img-dir "data/uavid/train_val/images" --output-mask-dir "data/uavid/train_val/masks" --mode 'train' --split-size-h 1024 --split-size-w 1024 --stride-h 1024 --stride-w 1024
+```
+
+```bash
+python code/tools/uavid_patch_split.py --input-dir "data/uavid/uavid_train" --output-img-dir "data/uavid/train/images" --output-mask-dir "data/uavid/train/masks" --mode 'train' --split-size-h 1024 --split-size-w 1024 --stride-h 1024 --stride-w 1024
+```
+
+```bash
+python code/tools/uavid_patch_split.py --input-dir "data/uavid/uavid_val" --output-img-dir "data/uavid/val/images" --output-mask-dir "data/uavid/val/masks" --mode 'val' --split-size-h 1024 --split-size-w 1024 --stride-h 1024 --stride-w 1024
+```
+
 
