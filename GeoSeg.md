@@ -47,4 +47,10 @@ python code/tools/uavid_patch_split.py --input-dir "data/uavid/uavid_train" --ou
 python code/tools/uavid_patch_split.py --input-dir "data/uavid/uavid_val" --output-img-dir "data/uavid/val/images" --output-mask-dir "data/uavid/val/masks" --mode 'val' --split-size-h 1024 --split-size-w 1024 --stride-h 1024 --stride-w 1024
 ```
 
+# Train
+```
+python code/train_supervision.py -c code/config/uavid/unetformer.py
+```
+`unetformer.py`相当于configure 的yaml文件,只不过这个是用python写的
+
 
