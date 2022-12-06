@@ -10,6 +10,23 @@ nvidia-smi  #CUDA Version: 11.7
 pip install torch==1.12.1+cu113 torchvision==0.13.1+cu113 torchaudio==0.12.1 --extra-index-url https://download.pytorch.org/whl/cu113
 ```
 
+# 文件夹结构和数据
+```none
+├── seg_tiny_mask
+├── segmenter-master
+│   ├── build
+│   ├── dataset
+│   ├── gifs
+│   ├── seg_tiny_mask
+│   ├── segm
+│   ├── segm.egg-info
+```
+**seg_tiny_mask** : Train完模型后，模型的weight会被自动保存在此（也可以自己先建好）。 我们Inference实验用的输入图和输出结果计划放在这里。
+
+**dataset**： 训练用的家具数据集
+ 
+以上两个要从Baidu网盘下载并解压：链接：https://pan.baidu.com/s/1pOuHQi5I0KWj5nRrs8WgKw   提取码：8888 
+
 
 # 运行 Train
 Steps：
