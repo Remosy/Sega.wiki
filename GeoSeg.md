@@ -58,3 +58,13 @@ python code/train_supervision.py -c code/config/uavid/unetformer.py
 ``` bash
 python code/inference_uavid.py -i 'data/uavid/uavid_test' -c code/config/uavid/unetformer.py -o fig_results/uavid/unetformer_r18 -t 'lr' -ph 1152 -pw 1024 -b 2 -d "uavid"
 ```
+## Issues
+### 1. 在parse 里增加 default 的参数
+> 发生异常: SystemExit 2
+**异常重现：**
+``` python
+arg("-c", "--config_path", default='code/config/uavid/unetformer.py', type=Path, required=True, help="Path to  config")
+arg("-o", "--output_path", default='fig_results/uavid/unetformer_r18', type=Path, help="Path to save resulting masks.", required=True)
+```
+错误原因：以上两个config需要的是 required=True,但我们不用terminal跑，用的是default,它不认
+**改正：** 将`required=True`删了。
