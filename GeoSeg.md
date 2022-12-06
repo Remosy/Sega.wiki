@@ -54,3 +54,7 @@ python code/train_supervision.py -c code/config/uavid/unetformer.py
 `unetformer.py`相当于configure 的yaml文件,只不过这个是用python写的
 
 
+# Test
+``` bash
+python code/inference_uavid.py -i 'data/uavid/uavid_test' -c code/config/uavid/unetformer.py -o fig_results/uavid/unetformer_r18 -t 'lr' -ph 1152 -pw 1024 -b 2 -d "uavid"
+```
