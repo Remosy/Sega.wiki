@@ -121,5 +121,7 @@ cls_seg_feat = cls_seg_feat @ self.proj_classes
 # 修改
 ## Data
 在 `segm\data` 添加关于Fish的所有辅助文件。只用Copy ADE20K的就好，比较好改。
+
 在 `segm\config.yml` 添加关于Fish的数据信息
-data的路径： WindowsPath('E:/segmenter-master/dataset/fish/ADEChallengeData2016')
+
+data的路径： 'E:/segmenter-master/dataset/fish/ADEChallengeData2016'
