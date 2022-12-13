@@ -137,5 +137,13 @@ cls_seg_feat = cls_seg_feat @ self.proj_classes
 ```
 
 增加处理自己数据的文件：processData.py 
+参考链接：
+
+https://github.com/open-mmlab/mmsegmentation/issues/113
+
+https://mmsegmentation.readthedocs.io/en/latest/tutorials/customize_datasets.html
+
+https://github.com/open-mmlab/mmdetection/blob/master/docs/en/tutorials/customize_dataset.md
+
 
 
