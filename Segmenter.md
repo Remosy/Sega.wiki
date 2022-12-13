@@ -124,4 +124,18 @@ cls_seg_feat = cls_seg_feat @ self.proj_classes
 
 在 `segm\config.yml` 添加关于Fish的数据信息
 
-data的路径： 'E:/segmenter-master/dataset/fish/ADEChallengeData2016'
+增加以下文件
+```none
+├── trainFish.py
+├── data
+│   ├── fish.py (FishSegmentation)
+│   ├── config
+|        ├── fish.yml 
+|        ├── fish.py
+│   ├── factory.py (增加选项)
+│   ├── __init__ (增加customised class)
+```
+
+增加处理自己数据的文件：processData.py 
+
+
