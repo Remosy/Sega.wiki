@@ -1,4 +1,4 @@
-# 概念：
+# 概览
 只依赖于attention mechanisms注意力机制，transformer的优势在于并行度更好，并且有更少的训练时间。
 
 **attention mechanism**：neural architecture 的一部分，能够dynamically 提亮输入(NLP里是一串文本elements)数据相关的特征. attention mechanism 可以直接用在raw input or 更高维的信息 representation.
@@ -70,4 +70,46 @@ Feed-forward 网络，使用一个mlp线性层加一个relu，这个对每个位
 ## Transformer的意义
 
 让bert去训练大模型能够让别的任务也能适用，就像是CNN，大模型能够让其他任务也收益。Transformer能打通所有任务，很有意义。人对世界的认知时多模态的，用transformer能够都能够能利用。为什么attenton为什么没有利用位置信息反而能够赢rnn和cnn。
-#
+
+# 代码部分
+
+## Attention 注意力
+
+（Tensor）.masked_fill(mask = 0, 0.001)是将mask等于0的部分转为0.001
+输入维度query为 b, h, F, d_k，在attention中，d_k为64。Softmax的是最后一个维度，用来计算乘Value的比例。Dropout会直接把softmax的数值置为0, 用于正则化。
+
+## Multi-attention 多头注意力
+
+先将512维度的QKV向量通过一次（512，512）的全连接。之后再通过矩阵计算一次性做完8次attention之后通过transpose将h这个维度移动到-2位置保持位置不变做拼接，变回512维度，最后通过一个线性层输出结果。contiguous的作用是断掉拷贝之间的联系。
+
+## Embeddings层：
+
+先过一个nn.embedding层再*根号512，embedding层之后的数据乘上根号512后数据的scale在[-1, 1]附近。
+Nn.linear和nn.embedding的区别：
+nn.linear相当于是一个线性矩阵乘法，xk+b，输入时连续的向量。
+nn.embedding是把weight按照引索取出，相当于一次onehot + nn.linear。输入必须是离散的整型数据。
+
+## PositionalEncoding
+
+位置编码，中间使用的是sin和cos函数计算得到一个注册表，包括了5000的位置。这个是全部模型通用的不会改变的。
+
+## PositionwiseFeedForward 
+
+前馈网络层，两次线性操作 512到2048，结果rellu激活函数之后再dropout，再到512。
+
+## SublayerConnection 
+
+残差连接是先把输入norm之后再通过注意力或或者线性层，之后再与原始输入相加。
+
+## Encoderlayer
+
+输入和输出数据维度是保持一致的，可以循环进行N次。再输出的最后再结果经过一次norm归一化。
+
+## Decoder部分：
+
+`x, memory, src_mask, tgt_mask`
+
+Decode的输入是Encoder的输出，命名为memory。Src_embed是训练样本，是编码器的输入。Tgt_embed是解码器的输入，是标签样本。Src相当于原文，tgt是翻译后的文本。Decoder层需要用masked attention， 维度和输入tgt一样。Decoder第一个sub块的结果之后为第二个attention的Q，第二个attention的KV为encoder 的输出，这三进入多头机制中转化为8个并行矩阵。之后输出维度和输入一致，通过前馈层Norm之后为最后结果，相当于翻译结果。
+# Writing 意见
+
+评价：写作要讲故事，要加入自己的思考思想，让文章显得更有深度。
