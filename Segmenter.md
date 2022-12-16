@@ -135,8 +135,20 @@ cls_seg_feat = cls_seg_feat @ self.proj_classes
 │   ├── factory.py (增加选项)
 │   ├── __init__ (增加customised class)
 ```
-
 增加处理自己数据的文件：processData.py 
+
+在 segm/config.yml 加入：
+```
+fish:
+    epochs: 64
+    eval_freq: 4
+    batch_size: 8
+    learning_rate: 0.001
+    im_size: 1280
+    crop_size: 1280
+    window_size: 1280
+    window_stride: 720
+```
 
 ## 将自己数据集加入mmseg 全家桶
 **参考链接：**
