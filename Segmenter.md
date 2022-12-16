@@ -138,14 +138,28 @@ cls_seg_feat = cls_seg_feat @ self.proj_classes
 
 增加处理自己数据的文件：processData.py 
 
-
+## 将自己数据集加入mmseg 全家桶
 **参考链接：**
 
 https://github.com/open-mmlab/mmsegmentation/issues/113
-
 https://mmsegmentation.readthedocs.io/en/latest/tutorials/customize_datasets.html
-
 https://github.com/open-mmlab/mmdetection/blob/master/docs/en/tutorials/customize_dataset.md
 
+### 运行到`class BaseMMSeg(Dataset)`里的代码时会报错
 
+报错的地方：
+> dataset = build_from_cfg(cfg, DATASETS, default_args)
+
+报错：
+> 'FishSegmentation is not in the dataset registry'
+
+Solution：
+
+1. 找到`C:\ProgramData\Anaconda3\envs\segmenter\Lib\site-packages\mmseg\datasets\__init__.py`,在 `__all__`里添加 ‘FishSegmentation’
+
+2. 
+```
+cd C:\ProgramData\Anaconda3\envs\segmenter\Lib\site-packages\mmseg\datasets
+```
+copy 一份 'ade.py' 改名 ‘fish.py’，更改里面的class名称，和一些和自己数据集相关的内容。
 
