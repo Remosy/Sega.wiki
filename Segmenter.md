@@ -9,7 +9,6 @@ nvidia-smi  #CUDA Version: 11.7
 # 到路径C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\ 去看有哪些版本，自己目前最高版本为 v11.3
 pip install torch==1.12.1+cu113 torchvision==0.13.1+cu113 torchaudio==0.12.1 --extra-index-url https://download.pytorch.org/whl/cu113
 ```
-
 # 文件夹结构和数据
 ```none
 ├── seg_tiny_mask
@@ -175,3 +174,5 @@ cd C:\ProgramData\Anaconda3\envs\segmenter\Lib\site-packages\mmseg\datasets
 ```
 copy 一份 'ade.py' 改名 ‘fish.py’，更改里面的class名称，和一些和自己数据集相关的内容。
 
+## 数据集
+数据集的mask 要灰度图。即，Image 的 Bit depth 为8，而不是24
