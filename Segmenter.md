@@ -176,3 +176,8 @@ copy 一份 'ade.py' 改名 ‘fish.py’，更改里面的class名称，和一�
 
 ## 数据集
 数据集的mask 要灰度图。即，Image 的 Bit depth 为8，而不是24
+
+## 不做normalisation
+Int image to Float image
+
+
