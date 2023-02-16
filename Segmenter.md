@@ -180,4 +180,11 @@ copy 一份 'ade.py' 改名 ‘fish.py’，更改里面的class名称，和一�
 ## 不做normalisation
 Int image to Float image
 
+class Normalize(object) --> class PatchEmbed(BaseModule)
+
+### 在mmsegmentation 里的操作:
+
+由于PatchEmbed接收的是Float, 如果不做Normalisation, 那么应该在class Normalize(object)里对image做float如下：
+
+
 
